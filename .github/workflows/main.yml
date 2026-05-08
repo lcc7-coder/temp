@@ -1,0 +1,24 @@
+name: Fetch Google Takeout File
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download-takeout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Download Takeout file
+        run: |
+          FILE_URL="https://takeout-download-drive-eu.usercontent.google.com/download/glTF-20260508T103401Z-3-001.zip?j=d51b1263-f32d-42ac-85aa-329c16daefac&i=0&user=249983365252&authuser=0"
+          FILE_NAME="glTF.zip"
+          echo "Downloading $FILE_URL..."
+          curl -L "$FILE_URL" -o "$FILE_NAME"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: glTF-artifact
+          path: glTF.zip
